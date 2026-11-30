@@ -10,13 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070b12;
-      --card: #0f1623;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --track: #1e293b;
-      --red: #ed1c24;
-      --gold: #ffd100;
+      --bg: #070b12; --card: #0f1623; --text: #f8fafc; --muted: #94a3b8;
+      --track: #1e293b; --red: #ed1c24; --gold: #ffd100;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -31,32 +26,36 @@
       overflow: hidden; background: var(--bg);
     }
     .frame {
-      position: relative;
-      width: 1920px; height: 1080px;
-      flex-shrink: 0;
-      transform-origin: center center;
-      overflow: hidden;
-      background: var(--bg);
+      position: relative; width: 1920px; height: 1080px; flex-shrink: 0;
+      transform-origin: center center; overflow: hidden; background: var(--bg);
+    }
+    .deck { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+    .slide {
+      position: absolute; inset: 0; opacity: 0; z-index: 0; pointer-events: none;
+      animation-name: osSlide; animation-iteration-count: infinite; animation-fill-mode: both;
+    }
+    .slide:only-child { opacity: 1; z-index: 2; animation: none; }
+    
+    @keyframes osSlide {
+      0% { opacity: 0; z-index: 0; }
+      2.00% { opacity: 1; z-index: 2; }
+      48.00% { opacity: 1; z-index: 2; }
+      50.00% { opacity: 0; z-index: 0; }
+      100% { opacity: 0; z-index: 0; }
     }
     .board {
-      width: 100%; height: 100%;
-      padding: 18px 24px 12px;
-      display: flex; flex-direction: column;
-      overflow: hidden;
+      width: 100%; height: 100%; padding: 18px 24px 28px;
+      display: flex; flex-direction: column; overflow: hidden;
     }
     .hdr { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
     .hdr h1 {
-      margin: 0;
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 42px; font-weight: 700;
-      letter-spacing: 0.04em; line-height: 1.05;
+      margin: 0; font-family: "Barlow Condensed", sans-serif;
+      font-size: 42px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.05;
     }
     .hdr .sub { margin: 4px 0 0; color: var(--muted); font-size: 15px; font-weight: 500; }
     .brand {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 18px; font-weight: 700; color: var(--gold);
-      letter-spacing: 0.08em; text-transform: uppercase;
-      white-space: nowrap;
+      font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
     }
     .rule {
       height: 3px; width: 100%; border-radius: 2px; margin: 10px 0 12px;
@@ -67,48 +66,46 @@
       gap: 10px; margin-bottom: 10px; flex-shrink: 0;
     }
     .sum-card {
-      background: var(--card);
-      border: 1px solid #1f2a3a;
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: var(--card); border: 1px solid #1f2a3a; border-radius: 10px; padding: 10px 12px;
     }
     .sum-title { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
     .sum-val {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 32px; font-weight: 700; margin: 2px 0 1px; line-height: 1;
+      font-family: "Barlow Condensed", sans-serif; font-size: 32px; font-weight: 700;
+      margin: 2px 0 1px; line-height: 1;
     }
     .sum-sub { font-size: 12px; color: var(--muted); }
     .techs {
-      flex: 1; min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      flex: 1; min-height: 0; display: grid;
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
       gap: 10px; align-content: stretch;
     }
     .tech-card {
       background: linear-gradient(180deg, #121a28 0%, #0c121c 100%);
-      border: 1.5px solid #243044;
-      border-radius: 12px;
-      padding: 10px 10px 8px;
-      display: flex; flex-direction: column;
-      min-height: 0; overflow: hidden;
+      border: 1.5px solid #243044; border-radius: 12px; padding: 10px;
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
     }
+    .tech-card.landing { border-color: #334155; }
+    .tech-card.goals-preview { border-color: #854d0e; }
+    .badge {
+      display: inline-block; align-self: flex-start; margin: 0 0 6px;
+      padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em; color: #94a3b8; border: 1px solid #475569; background: #1e293b;
+    }
+    .badge.goals { color: #fde68a; border-color: #854d0e; background: #422006; }
     .tech-name {
-      margin: 0 0 4px;
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 26px; font-weight: 700;
-      letter-spacing: 0.02em; line-height: 1.1;
+      margin: 0 0 4px; font-family: "Barlow Condensed", sans-serif;
+      font-size: 26px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1;
     }
     .rev-label { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
     .rev-big {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 42px; font-weight: 700; line-height: 1; margin: 1px 0 2px;
+      font-family: "Barlow Condensed", sans-serif; font-size: 42px; font-weight: 700;
+      line-height: 1; margin: 1px 0 2px;
     }
     .rev-sub { color: var(--muted); font-size: 12px; }
     .goal-line { font-size: 13px; font-weight: 600; margin: 3px 0 6px; }
     .bar-wrap { margin-bottom: 8px; }
     .bar-track {
-      position: relative; height: 12px;
-      background: var(--track); border-radius: 99px; overflow: visible;
+      position: relative; height: 12px; background: var(--track); border-radius: 99px; overflow: visible;
     }
     .bar-fill { height: 100%; border-radius: 99px; max-width: 100%; }
     .pace-marker {
@@ -116,29 +113,23 @@
       background: #fff; border-radius: 2px; box-shadow: 0 0 6px rgba(255,255,255,0.7);
     }
     .bar-pct {
-      margin-top: 4px;
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 20px; font-weight: 700;
+      margin-top: 4px; font-family: "Barlow Condensed", sans-serif; font-size: 20px; font-weight: 700;
     }
     .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .proj-label { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
     .proj-val {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 22px; font-weight: 700; line-height: 1.1;
+      font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1;
     }
     .proj-goal { color: var(--muted); font-size: 16px; font-weight: 600; }
     .kpi-label { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
     .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
     .pill {
-      display: inline-flex; align-items: center;
-      padding: 3px 8px; border-radius: 999px; border: 1px solid;
-      font-size: 11px; font-weight: 700; white-space: nowrap;
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid; font-size: 11px; font-weight: 700; white-space: nowrap;
     }
     .metric-strip {
-      margin-top: auto; padding: 8px;
-      border-radius: 8px;
-      background: rgba(30, 41, 59, 0.65);
-      border: 1px solid #334155;
+      margin-top: auto; padding: 8px; border-radius: 8px;
+      background: rgba(30, 41, 59, 0.65); border: 1px solid #334155;
     }
     .metric-strip-title {
       color: #cbd5e1; font-size: 10px; font-weight: 700;
@@ -150,20 +141,22 @@
       text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;
     }
     .metric-val {
-      font-family: "Barlow Condensed", sans-serif;
-      color: #f8fafc; font-size: 18px; font-weight: 700; line-height: 1.15;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-family: "Barlow Condensed", sans-serif; color: #f8fafc; font-size: 18px; font-weight: 700;
+      line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .note-text { color: #cbd5e1; font-size: 13px; line-height: 1.35; }
     .foot { margin-top: 8px; color: #64748b; font-size: 11px; flex-shrink: 0; }
     .stamp {
-      position: absolute; left: 20px; bottom: 10px;
-      color: #475569; font-size: 11px; z-index: 40; pointer-events: none;
+      position: absolute; left: 20px; bottom: 10px; color: #475569; font-size: 11px;
+      z-index: 40; pointer-events: none;
     }
   </style>
 </head>
 <body>
   <div class="stage">
     <div class="frame">
+      <div class="deck">
+        <div class="slide" style="animation-duration:40s;animation-delay:0s">
       <div class="board">
         <div class="hdr">
           <div>
@@ -177,29 +170,29 @@
           
     <div class="sum-card">
       <div class="sum-title">Outbound Booked</div>
-      <div class="sum-val" style="color:#22c55e">237</div>
-      <div class="sum-sub">220 team goal</div>
+      <div class="sum-val" style="color:#eab308">199</div>
+      <div class="sum-sub">220 scored-team goal · desk 237</div>
     </div>
           
     <div class="sum-card">
       <div class="sum-title">Goal Progress</div>
-      <div class="sum-val" style="color:#22c55e">108%</div>
+      <div class="sum-val" style="color:#eab308">90%</div>
       <div class="sum-sub">pace marker 100%</div>
     </div>
           
     <div class="sum-card">
       <div class="sum-title">Bonus Projected</div>
-      <div class="sum-val" style="color:#ffd100">$687.50</div>
-      <div class="sum-sub">combined CSR bonus</div>
+      <div class="sum-val" style="color:#ffd100">$462.50</div>
+      <div class="sum-sub">scored CSRs only</div>
     </div>
           
     <div class="sum-card">
       <div class="sum-title">On Pace</div>
-      <div class="sum-val" style="color:#eab308">1/3</div>
-      <div class="sum-sub">booked vs expected pace</div>
+      <div class="sum-val" style="color:#22c55e">1/2</div>
+      <div class="sum-sub">scored booked vs expected</div>
     </div>
         </div>
-        <div class="techs">
+        <div class="techs" style="--cols:3">
           
     <div class="tech-card">
       <h2 class="tech-name">Tytiana Parker</h2>
@@ -262,33 +255,27 @@
         </div>
       </div>
     </div>
-    <div class="tech-card">
+    <div class="tech-card landing">
       <h2 class="tech-name">Dionna Thigpen</h2>
+      <div class="badge">NO GOALS · LANDING</div>
       <div class="rev-label">Outbound Booked</div>
-      <div class="rev-big" style="color:#ef4444">38</div>
-      <div class="rev-sub">Bonus $225.00 · Tiered bonus</div>
-      <div class="goal-line" style="color:#38bdf8">Goal: 95</div>
-      <div class="bar-wrap">
-        <div class="bar-track">
-          <div class="bar-fill" style="width:40.0%;background:#ef4444"></div>
-          <div class="pace-marker" style="left:100.0%"></div>
-        </div>
-        <div class="bar-pct" style="color:#ef4444">40% of goal</div>
-      </div>
+      <div class="rev-big" style="color:#38bdf8">38</div>
+      <div class="rev-sub">Baseline only — not scored this month</div>
+      <div class="goal-line" style="color:#64748b">Goal: —</div>
       <div class="proj-grid">
         <div>
           <div class="proj-label">Calls</div>
-          <div class="proj-val">523<span class="proj-goal"> / 300</span></div>
+          <div class="proj-val">523</div>
         </div>
         <div>
           <div class="proj-label">Memberships</div>
-          <div class="proj-val">1<span class="proj-goal"> / 3</span></div>
+          <div class="proj-val">1</div>
         </div>
       </div>
       <div class="kpi-label">KPI Pulse</div>
-      <div class="pills"><span class="pill" style="color:#ef4444;border-color:#ef444466;background:#ef444418">Booked ✗</span><span class="pill" style="color:#22c55e;border-color:#22c55e66;background:#22c55e18">Calls ✓</span><span class="pill" style="color:#ef4444;border-color:#ef444466;background:#ef444418">Memb ✗</span><span class="pill" style="color:#22c55e;border-color:#22c55e66;background:#22c55e18">Book% ✓</span><span class="pill" style="color:#22c55e;border-color:#22c55e66;background:#22c55e18">AHT ✓</span></div>
+      <div class="pills"><span class="pill" style="color:#94a3b8;border-color:#94a3b866;background:#94a3b818">Booked ·</span><span class="pill" style="color:#94a3b8;border-color:#94a3b866;background:#94a3b818">Calls ·</span><span class="pill" style="color:#94a3b8;border-color:#94a3b866;background:#94a3b818">Memb ·</span><span class="pill" style="color:#94a3b8;border-color:#94a3b866;background:#94a3b818">Book% ·</span><span class="pill" style="color:#94a3b8;border-color:#94a3b866;background:#94a3b818">AHT ·</span></div>
       <div class="metric-strip">
-        <div class="metric-strip-title">Detail Snapshot</div>
+        <div class="metric-strip-title">Where She Landed</div>
         <div class="metric-row">
           
       <div class="metric-cell">
@@ -317,8 +304,8 @@
       </div>
           
       <div class="metric-cell">
-        <div class="metric-label">Bonus Max</div>
-        <div class="metric-val">$500.00</div>
+        <div class="metric-label">Bonus</div>
+        <div class="metric-val">N/A</div>
       </div>
         </div>
       </div>
@@ -386,12 +373,145 @@
     </div>
         </div>
         <div class="foot">
-          White pace marker = expected MTD progress from completed workdays.
-          Outbound Booked = Manual + Outbound booked. Rachel uses flat lower bonus while easing to dispatch.
-          Source: CSR_Scorecard_2026-11-01_2026-11-30_all.csv
+          White pace marker = expected MTD progress. Landing cards (no goals) are baseline only — not bonus-eligible.
+          Source: CSR_Scorecard_2026-11-01_2026-11-30_all.csv · 1182 desk OB calls · 5 memberships
+        </div>
+      </div></div><div class="slide" style="animation-duration:40s;animation-delay:20s">
+      <div class="board">
+        <div class="hdr">
+          <div>
+            <h1>DECEMBER 2026 GOALS</h1>
+            <div class="sub">Coming next · Heating Season · preview while wrapping November</div>
+          </div>
+          <div class="brand">Integrity Services</div>
+        </div>
+        <div class="rule"></div>
+        <div class="summary">
+          
+    <div class="sum-card">
+      <div class="sum-title">Team OB Booked</div>
+      <div class="sum-val" style="color:#ffd100">240</div>
+      <div class="sum-sub">December team target</div>
+    </div>
+          
+    <div class="sum-card">
+      <div class="sum-title">Team OB Calls</div>
+      <div class="sum-val" style="color:#f8fafc">735</div>
+      <div class="sum-sub">dial volume</div>
+    </div>
+          
+    <div class="sum-card">
+      <div class="sum-title">Team Memberships</div>
+      <div class="sum-val" style="color:#f8fafc">14</div>
+      <div class="sum-sub">sold target</div>
+    </div>
+          
+    <div class="sum-card">
+      <div class="sum-title">Team Booking %</div>
+      <div class="sum-val" style="color:#22c55e">87%</div>
+      <div class="sum-sub">quality bar</div>
+    </div>
+        </div>
+        <div class="techs" style="--cols:3">
+          
+    <div class="tech-card goals-preview">
+      <h2 class="tech-name">Tytiana Parker</h2>
+      <div class="badge goals">NEXT MONTH GOALS</div>
+      <div class="rev-label">Outbound Booked Goal</div>
+      <div class="rev-big" style="color:#ffd100">115</div>
+      <div class="rev-sub">Tiered bonus</div>
+      <div class="proj-grid">
+        <div>
+          <div class="proj-label">OB Calls</div>
+          <div class="proj-val">315</div>
+        </div>
+        <div>
+          <div class="proj-label">Memberships</div>
+          <div class="proj-val">7</div>
         </div>
       </div>
-      <div class="stamp">Updated 11/30/2026 03:55 PM · page refresh 5m · 1182 team OB calls · 5 memberships</div>
+      <div class="proj-grid">
+        <div>
+          <div class="proj-label">Booking %</div>
+          <div class="proj-val">90%</div>
+        </div>
+        <div>
+          <div class="proj-label">Avg Call Time</div>
+          <div class="proj-val">3:30</div>
+        </div>
+      </div>
+      <div class="metric-strip">
+        <div class="metric-strip-title">Notes</div>
+        <div class="note-text">Scored goals start on the 1st.</div>
+      </div>
+    </div>
+    <div class="tech-card goals-preview">
+      <h2 class="tech-name">Dionna Thigpen</h2>
+      <div class="badge goals">NEXT MONTH GOALS</div>
+      <div class="rev-label">Outbound Booked Goal</div>
+      <div class="rev-big" style="color:#ffd100">95</div>
+      <div class="rev-sub">Tiered bonus</div>
+      <div class="proj-grid">
+        <div>
+          <div class="proj-label">OB Calls</div>
+          <div class="proj-val">300</div>
+        </div>
+        <div>
+          <div class="proj-label">Memberships</div>
+          <div class="proj-val">3</div>
+        </div>
+      </div>
+      <div class="proj-grid">
+        <div>
+          <div class="proj-label">Booking %</div>
+          <div class="proj-val">80%</div>
+        </div>
+        <div>
+          <div class="proj-label">Avg Call Time</div>
+          <div class="proj-val">3:30</div>
+        </div>
+      </div>
+      <div class="metric-strip">
+        <div class="metric-strip-title">Notes</div>
+        <div class="note-text">Scored goals start on the 1st.</div>
+      </div>
+    </div>
+    <div class="tech-card goals-preview">
+      <h2 class="tech-name">Rachel Ford</h2>
+      <div class="badge goals">NEXT MONTH GOALS</div>
+      <div class="rev-label">Outbound Booked Goal</div>
+      <div class="rev-big" style="color:#ffd100">30</div>
+      <div class="rev-sub">Flat lower bonus</div>
+      <div class="proj-grid">
+        <div>
+          <div class="proj-label">OB Calls</div>
+          <div class="proj-val">120</div>
+        </div>
+        <div>
+          <div class="proj-label">Memberships</div>
+          <div class="proj-val">4</div>
+        </div>
+      </div>
+      <div class="proj-grid">
+        <div>
+          <div class="proj-label">Booking %</div>
+          <div class="proj-val">90%</div>
+        </div>
+        <div>
+          <div class="proj-label">Avg Call Time</div>
+          <div class="proj-val">3:30</div>
+        </div>
+      </div>
+      <div class="metric-strip">
+        <div class="metric-strip-title">Notes</div>
+        <div class="note-text">Scored goals start on the 1st.</div>
+      </div>
+    </div>
+        </div>
+        <div class="foot">Rachel easing to dispatch — CSR outbound cut; no scored dispatch goals yet. Tytiana carries most outbound catch-up; Dionna a step under her; booking % 90/90/80.</div>
+      </div></div>
+      </div>
+      <div class="stamp">Updated 11/30/2026 03:59 PM · rotates every 20s (2 boards) · page refresh 5m</div>
     </div>
   </div>
   <script>
@@ -404,6 +524,24 @@
       }
       fitFrame();
       window.addEventListener('resize', fitFrame);
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      if (slides.length < 2) return;
+      var i = 0;
+      function show(n) {
+        slides.forEach(function (s, idx) {
+          s.style.animation = 'none';
+          s.style.opacity = (idx === n) ? '1' : '0';
+          s.style.zIndex = (idx === n) ? '3' : '0';
+        });
+        i = n;
+      }
+      setTimeout(function () {
+        var computed = window.getComputedStyle(slides[0]).animationName;
+        if (!computed || computed === 'none') {
+          show(0);
+          setInterval(function () { show((i + 1) % slides.length); }, 20000);
+        }
+      }, 1500);
     })();
   </script>
 </body>
