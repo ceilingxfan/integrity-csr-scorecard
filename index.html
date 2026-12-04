@@ -16,28 +16,7 @@
     .board { position: relative; z-index: 2; height: 100%; padding: 28px 36px 24px; display: flex; flex-direction: column; }
     .top { display: flex; justify-content: space-between; align-items: flex-end; }
     .company { margin: 0; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9d174d; font-size: 22px; }
-    h1 { margin: 8px 0 0; font-size: 72px; line-height: 1; font-weight: 700; display: flex; }
-    h1 span { position: relative; display: inline-block; }
-    h1 i, h1 b {
-      position: absolute; width: 11px; height: 11px; border-radius: 50%;
-      left: 50%; margin-left: -5px; pointer-events: none;
-      animation: glow 1.5s ease-in-out infinite;
-    }
-    h1 i { top: -4px; }
-    h1 i::before {
-      content: ""; position: absolute; left: 4px; top: -8px; width: 2px; height: 8px; background: #166534;
-    }
-    h1 b { top: 22px; width: 9px; height: 9px; }
-    h1 b::before {
-      content: ""; position: absolute; left: 3px; top: -14px; width: 2px; height: 14px; background: #166534;
-    }
-    h1 .m b { left: 78%; top: 8px; }
-    h1 .b b { left: 72%; top: 28px; }
-    h1 span:nth-child(4n) i, h1 span:nth-child(4n) b { background: #f43f5e; box-shadow: 0 0 8px #f43f5e; }
-    h1 span:nth-child(4n+1) i, h1 span:nth-child(4n+1) b { background: #facc15; box-shadow: 0 0 8px #facc15; animation-delay: -0.4s; }
-    h1 span:nth-child(4n+2) i, h1 span:nth-child(4n+2) b { background: #4ade80; box-shadow: 0 0 8px #4ade80; animation-delay: -0.8s; }
-    h1 span:nth-child(4n+3) i, h1 span:nth-child(4n+3) b { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: -1.2s; }
-    @keyframes glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    h1 { margin: 2px 0 0; font-size: 64px; line-height: 1; font-weight: 700; }
     .sub { margin: 8px 0 0; color: #7a3058; font-size: 24px; }
     .scene { display: flex; align-items: flex-end; gap: 8px; }
     .snowman { width: 120px; height: 170px; }
@@ -122,7 +101,7 @@
         <header class="top">
           <div>
             <p class="company">Integrity Services</p>
-            <h1><span>D<i></i></span><span>e<i></i><b></b></span><span>c<i></i></span><span>e<i></i><b></b></span><span class="m">m<i></i><b></b></span><span class="b">b<i></i><b></b></span><span>e<i></i></span><span>r<i></i></span></h1>
+            <h1>December</h1>
             <p class="sub">December 1–4 · day 4 of 23 · expected pace 17%</p>
           </div>
           <div class="scene" aria-hidden="true">
